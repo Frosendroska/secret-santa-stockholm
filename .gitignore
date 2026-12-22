@@ -27,3 +27,6 @@ geoguessr/.env*
 geoguessr/**/*.MOV
 geoguessr/**/*.mov
 geoguessr/**/*.mp4
+
+# Листы с закрытыми критериями жюри
+output/hosts-only/
