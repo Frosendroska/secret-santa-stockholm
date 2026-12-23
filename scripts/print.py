@@ -8,8 +8,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 W,H=A4
-OUT=Path('output/pdf')
-OUT.mkdir(exist_ok=True,parents=True)
+OUT=Path('output')
 boards=json.loads(Path('boards.json').read_text())
 fonts=Path(os.environ.get('GEORGIA_DIR','/System/Library/Fonts/Supplemental'))
 for family,file in [('G','Georgia'),('B','Georgia Bold'),('I','Georgia Italic')]:
@@ -20,7 +19,9 @@ legend=dict(zip('КСЗЖОФ',['красный','синий','зелёный','
 assert len(boards)==1
 def start(stem,title):
     global c
-    c=canvas.Canvas(str(OUT/(stem+'.pdf')),pagesize=A4,pageCompression=1)
+    file=OUT/(stem+'.pdf')
+    file.parent.mkdir(exist_ok=True,parents=True)
+    c=canvas.Canvas(str(file),pagesize=A4,pageCompression=1,invariant=1)
     c.setTitle(title)
     c.setAuthor("Тайный Санта в Стокгольме")
 def text(x,top,s,size=11,font='G',color=INK,align='left',maxw=None):
@@ -103,9 +104,7 @@ def architect():
         text(35,t+386,'Баллы',11,'B');line(84,t+387,128,t+387);text(134,t+386,'из '+str(2*n),11)
     line(25,H/2,W-25,H/2,RULE,.7,True)
     c.showPage()
-start('players','Слепой архитектор. Чертежи для двух бригад')
-architect()
-c.save()
+
 
 from post import titles,stages,seals,solve,ordered,code
 def street(xs,y,head,vals=None,h=56):
@@ -121,7 +120,6 @@ def street(xs,y,head,vals=None,h=56):
             for j in range(2):
                 text(xx+dx/2,y+35+h*(j+.5)+3.6,vals[j][i],10.4,'B' if j==0 else 'G',INK if j==0 else RED,'center')
 def postal():
-    start("post","Новогодняя почта. Два поля, улики и фишки")
     for team in ('КРАСНЫЕ КОЛПАКИ','СИНИЕ КОЛПАКИ'):
         header('Новогодняя почта','ПОЧТА СТОКГОЛЬМА',team+'     /     15 МИНУТ')
         stamp('post',W-122,54,84)
@@ -169,7 +167,7 @@ def postal():
         text(cx,748,g,10.4,'B',RED,'center')
         text(cx,769,str(seals[g]),15,'B',INK,'center')
     text(35,805,'Сохраните все четыре записки и двенадцать фишек для второй команды.',10,'I',GREY)
-    c.showPage();c.save()
+    c.showPage()
 def sub(y,title,s,sz=11.4,leading=15):
     text(35,y,title,13.5,'B',RED)
     return para(35,y+19,s,W-70,sz,leading)
@@ -194,7 +192,6 @@ def post_key():
     text(35,792,'Последний паром ещё у причала. Ищите схему прохода',11.4,maxw=391)
     text(35,807,'на обратной стороне льдины.',11.4)
     c.showPage()
-postal()
 
 def plan():
     header('Дело о пропавшей полуночи','ДЕД МОРОЗ И СНЕГУРОЧКА','2 ЧАСА 15 МИНУТ')
@@ -263,13 +260,76 @@ def ropes():
     print('Верёвки',a);assert a<790
     footer('Разгадки храните у ведущих. Обеим командам давайте одни и те же подсказки в одинаковое время.')
     c.showPage()
-start('hosts','План Деда Мороза и Снегурочки')
-plan();post_key();scoresheet();ropes();c.save()
 
-# Односторонняя печать одним заданием. Все подсказки идут после игровых листов.
-from pypdf import PdfReader, PdfWriter
-packet=PdfWriter()
-for file,label in [('players','Слепой архитектор. Листы художников'),('post','Новогодняя почта'),('hosts','План, разгадки и ведомость')]:
-    packet.append(str(OUT/(file+'.pdf')),outline_item=label)
-packet.add_metadata({'/Title':'Тайный Санта. Комплект для односторонней печати','/Author':'Тайный Санта в Стокгольме'})
-packet.write(str(OUT/'print-all.pdf'))
+def jury():
+    header('Продайте за миллион!','ДЕД МОРОЗ И СНЕГУРОЧКА','ТОЛЬКО ДЛЯ ЖЮРИ')
+    y=para(35,101,'Выдайте по одной странной вещи. На подготовку у обеих бригад 7 минут. Запустите секундомер с первого слова или действия. На отметке 3:00 дайте сигнал. Если номер продолжается, остановите его. Дед Мороз и Снегурочка вместе ставят одну оценку за каждую строку.',W-70,11.1,14.4)
+    assert y<165
+    text(35,168,'Что знают игроки',14,'B',RED)
+    para(35,188,'Играет вся бригада. Ценим оригинальную идею, разные применения и артистизм. Лучше всего уложиться в интервал от 2 минут 30 секунд до 3 минут.',W-70,11,14)
+    text(35,240,'Как ставить баллы',14,'B',RED)
+    text(445,240,'Красные',10.2,'B',RED,'center')
+    text(525,240,'Синие',10.2,'B','#255084','center')
+    def row(y,title,detail,h):
+        line(35,y,W-35,y)
+        text(35,y+18,title,11.4,'B')
+        last=para(35,y+34,detail,363,10.6,13.3)
+        assert last<=y+h+6,(title,last,y+h)
+        for x in [445,525]:
+            line(x-21,y+h*.55+5,x+21,y+h*.55+5)
+        return y+h
+    y=250
+    y=row(y,'1. Участие всей бригады','0 — выступает один. 1 — выступают несколько, но не все. 2 — каждый что-то говорит или делает в номере. Немая роль тоже считается.',72)
+    y=row(y,'2. Разные применения','0 — один способ или ни одного. 1 — два способа. 2 — три и больше. Считайте разные задачи. Два названия одной и той же функции дают один способ.',72)
+    y=row(y,'3. Оригинальность идеи','По баллу за каждый признак. Вещи придумали непривычное назначение. В показе обыграли конкретное свойство вещи, например форму, звук или гибкость.',72)
+    y=row(y,'4. Артистизм','Один балл за образ, который узнаётся по голосу, жесту или походке. Ещё один за разыгранный эпизод с завязкой и финалом. Песня или пантомима тоже подходят.',72)
+    y=row(y,'5. Время выступления','2 — от 2:30 до 3:00 включительно. 1 — от 2:00 до 2:29. 0 — короче двух минут или продолжили после сигнала. Считайте полные секунды.',70)
+    y=row(y,'6. Секретные бонусы  ·  не читать вслух','Один балл за отсылку к приключению этого вечера, например к съеденному чертежу. Ещё один, если собственный рекламный слоган бригады прозвучал хотя бы два раза.',74)
+    line(35,y,W-35,y)
+    text(35,y+22,'Всего из 12',13,'B',RED)
+    for x in [445,525]:line(x-24,y+23,x+24,y+23,INK,1)
+    for j,(name,col) in enumerate([('Красные',RED),('Синие','#255084')]):
+        top=y+55+j*31
+        text(35,top,name,10.7,'B',col);text(106,top,'Время',10.4);line(143,top+1,192,top+1)
+        text(208,top,'Применения',10.4);line(278,top+1,W-35,top+1)
+    assert top<781
+    footer('Перенесите суммы в ведомость. За лучший итог дайте 2 очка, за равенство по 1. Бонусы входят в 12 баллов.')
+    c.showPage()
+
+def cue_sheets():
+    notes=json.loads(Path('scripts/host-cues.json').read_text())
+    assert len(notes)==18
+    for first in (0,9):
+        header('Реплики и подсказки','ДЕД МОРОЗ И СНЕГУРОЧКА',f'СЛАЙДЫ {first+1}–{first+9}')
+        top=99
+        for i in range(first,first+9):
+            title,note=notes[i]
+            text(35,top+14,f'{i+1:02d}',13.4,'B',RED)
+            text(78,top+14,title,12.6,'B',INK,maxw=W-113)
+            end=para(78,top+31,note,W-113,10.8,13.7)
+            top=end+5
+            if i<first+8:line(35,top-5,W-35,top-5,'#B8C2C5',.45)
+        print('Реплики',first+1,round(top))
+        assert top<792
+        footer('Номер слева соответствует слайду на экране. Таймеры запускайте вручную на телефоне.')
+        c.showPage()
+
+def section(title,draw):
+    key='page-'+str(c.getPageNumber())
+    c.bookmarkPage(key)
+    c.addOutlineEntry(title,key,level=0)
+    draw()
+
+start('02-teams/teams','Задания для Красных и Синих колпаков')
+section('Слепой архитектор. Два поля',architect)
+section('Новогодняя почта. Два бланка, улики и фишки',postal)
+c.save()
+
+start('03-hosts/hosts','Дед Мороз и Снегурочка. План, ответы, оценки и реплики')
+section('План вечера',plan)
+section('Ключ к почте и отрывная квитанция',post_key)
+section('Счёт, чертёж и номинации',scoresheet)
+section('Верёвки и запасные игры',ropes)
+section('Лист жюри. Продайте за миллион!',jury)
+section('Реплики к слайдам 1–18',cue_sheets)
+c.save()

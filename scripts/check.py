@@ -8,14 +8,29 @@ from pypdf import PdfReader
 import post
 
 post.check()
-root=Path("output/pdf")
+root=Path("output")
+show=root/'01-show'
+teams=root/'02-teams'/'teams.pdf'
+hosts=root/'03-hosts'/'hosts.pdf'
 def norm(s):return ''.join(s.split())
-def pages(name):return [norm(p.extract_text()) for p in PdfReader(root/(name+'.pdf')).pages]
-p=pages('post');h=pages('hosts');a=pages('players');d=pages('secret-santa')
-assert [len(x) for x in (a,p,h,d)]==[1,3,4,18]
-assert pages('print-all')==a+p+h
-for page in PdfReader(root/'print-all.pdf').pages:
-    assert abs(float(page.mediabox.width)-595.28)<.1 and abs(float(page.mediabox.height)-841.89)<.1
+def pages(path):return [norm(p.extract_text()) for p in PdfReader(path).pages]
+t=pages(teams);h=pages(hosts);d=pages(show/'secret-santa.pdf')
+a,p=t[:1],t[1:]
+assert [len(x) for x in (a,p,h,d)]==[1,3,7,18]
+assert {f for f in root.rglob('*') if f.suffix in ('.pptx','.pdf')}=={
+    show/'secret-santa.pptx',show/'secret-santa.pdf',teams,hosts}
+for path in [teams,hosts]:
+    for page in PdfReader(path).pages:
+        assert abs(float(page.mediabox.width)-595.28)<.1 and abs(float(page.mediabox.height)-841.89)<.1
+cues=json.loads(Path('scripts/host-cues.json').read_text())
+assert len(cues)==18
+for i,(title,note) in enumerate(cues):
+    assert norm(title) in h[5+i//9] and norm(note) in h[5+i//9],title
+    assert norm(note) not in ''.join(t+d)
+for word in ['Секретные бонусы','рекламный слоган','ТОЛЬКО ДЛЯ ЖЮРИ']:
+    assert norm(word) in h[4] and norm(word) not in ''.join(d+t)
+for word in ['Ключ к чертежу','Кодовый ключ','Подсказки и решение','Награждение','Записки Лося']:
+    assert norm(word) not in ''.join(t+d)
 for stage in post.stages:
     for owner,s,_ in stage:
         assert p[2].count(norm(s))==1,(owner,s)
@@ -50,7 +65,7 @@ for colour in ['красный','синий','зелёный','жёлтый','о
     assert all(colour in x for x in (d[5],red,blue,h[2]))
 assert 'Запомните8фигур' in d[5] and 'из16' in red and 'Ключкчертежу' in h[2]
 assert all(t in d[6] for t in ['60секунд','30секунд','90секунд','16баллов'])
-with ZipFile(root.parent/'secret-santa.pptx') as deck:
+with ZipFile(show/'secret-santa.pptx') as deck:
     assert deck.testzip() is None
     def pictures(no):
         rels=ET.fromstring(deck.read(f'ppt/slides/_rels/slide{no}.xml.rels'))
@@ -60,9 +75,11 @@ with ZipFile(root.parent/'secret-santa.pptx') as deck:
     sample,=pictures(6)
     assert not pictures(7)
     assert [i for i in range(1,19) if sample in pictures(i)]==[6]
-    for n in range(1,19):
-        notes=ET.fromstring(deck.read(f'ppt/notesSlides/notesSlide{n}.xml'))
-        content=''.join(notes.itertext()).lower()
-        assert pin not in content and 'капитан' not in content
+    for name in deck.namelist():
+        if name.startswith('ppt/notesSlides/notesSlide') and name.endswith('.xml'):
+            assert not ''.join(ET.fromstring(deck.read(name)).itertext()).strip(),name
+    xml=norm(''.join(''.join(ET.fromstring(deck.read(f)).itertext()) for f in deck.namelist() if f.endswith('.xml')))
+    assert pin not in xml and 'Секретныебонусы' not in xml
+    assert all(norm(note) not in xml for title,note in cues)
 print('Один раунд. Образец только на слайде 6. На слайде 7 — передача и подсчёт. Шесть цветов, шесть форм, 16 баллов.')
-print('В показе 18 слайдов. Публичный печатный комплект содержит 8 листов А4. У обеих бригад одинаковые условия.')
+print('На экране 18 слайдов без заметок. Командам 4 листа. Ведущим 7 листов с ответами, оценкой рекламы и репликами.')
