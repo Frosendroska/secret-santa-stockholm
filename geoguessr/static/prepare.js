@@ -36,7 +36,7 @@ export function prepare(s,act,reload) {
   if(!missing)onlyMissing=false
   const info=!count?'Добавьте оригиналы фотографий. Игра прочитает координаты из файлов.':
     missing?`Фото без координат — ${missing} из ${count}. Укажите места на карте или уберите эти фото.`:
-      s.dirty?'Все места указаны. Сохраните альбом для игры.':'Альбом сохранён на Mac. Теперь можно закрыть редактор и запустить «Играть.command».'
+      s.dirty?'Все места указаны. Сохраните альбом для игры.':'Альбом сохранён на Mac. Теперь можно закрыть редактор и запустить показ.'
   main.innerHTML=header()+hero('Ваш альбом',info,'Подготовка игры')+`
     <input id="files" type="file" accept=".jpeg,.jpg,.heic,.heif,.png,.tiff,.tif,.webp" multiple hidden>
     <div class="error-list" ${errors.length?'':'hidden'}>${errors.map(e=>esc(e)).join('<br>')}</div>
@@ -96,7 +96,7 @@ export function prepare(s,act,reload) {
       case 'forward':case 'prev':act('move',{id,forward:b.dataset.a==='forward'});break
       case 'publish':
         if(await act('publish')){
-          dialog(`<div class="success">${icon('tick',36)}</div><h2>Всё готово!</h2><p>В игре будет ${count} ${plural(count,'раунд','раунда','раундов')}. Можно закрыть редактор. Перед встречей откройте <b>«Играть.command»</b> и покажите друзьям QR-код.</p><button class="primary" data-a="close">Понятно</button>`)
+          dialog(`<div class="success">${icon('tick',36)}</div><h2>Всё готово!</h2><p>В игре будет ${count} ${plural(count,'раунд','раунда','раундов')}. Можно закрыть редактор. Для игры на экране 14 откройте <b>«Запустить показ.command»</b> в корне проекта. Для отдельной партии откройте «Играть.command».</p><button class="primary" data-a="close">Понятно</button>`)
         }
     }
   }

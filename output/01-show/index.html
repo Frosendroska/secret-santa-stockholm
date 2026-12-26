@@ -119,6 +119,12 @@ small{font-size:14px;line-height:1.4}
 #prefs,#full,#counter{opacity:1}
 .night #prefs,.night #full,.night #counter{filter:drop-shadow(0 1px 2px #07181b)}
 #frame.night footer{background:linear-gradient(transparent,#021723e8)}
+
+#externalGame:not([hidden]){display:grid;gap:10px}
+.with-game .geo{padding:0;animation:none}
+.with-game .geo>:not(iframe){display:none}
+#photoGame{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 5.65cqw);border:0;color-scheme:normal}
+#frame.with-game footer{background:#031d28;padding-top:.7cqw;padding-bottom:.8cqw;pointer-events:auto}
 </style>
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -209,14 +215,14 @@ small{font-size:14px;line-height:1.4}
 <section class="paper" data-art="photo">
  <div class="label">05 / География</div><h2>Где это было?</h2>
  <p>Лось перепутал адреса. Остались только снимки из наших поездок и посиделок.</p>
- <p>За минуту вспомните, где стоял фотограф. Каждая команда тайно ставит одну метку на карте.</p>
- <p class="note">Чья метка ближе, той команде балл. Если расстояния равны, балл получают обе.</p>
+ <p>Каждый играет за себя. Посмотрите на фото и отметьте на телефоне место съёмки. Когда все ответят, откроем карту с метками.</p>
+ <p class="note">Чем ближе метка, тем больше очков. Максимум за фото — 5 000 очков.</p>
 </section>
 <section class="dark sky geo">
- <div class="label">05 / Шесть фотографий</div><h2>Снегурочка,<br>первый кадр!</h2>
- <p>Сначала ставим обе метки. Потом открываем правильную точку и вспоминаем, что мы там вообще делали.</p>
+ <div class="label">05 / Фотоигра</div><h2>Снегурочка,<br>первый кадр!</h2>
+ <p>Сначала каждый ставит метку. Потом открываем правильную точку и вспоминаем, что мы там вообще делали.</p>
  <a id="openGeo" class="action" target="_blank" rel="noopener noreferrer" hidden>Открыть карту <svg><use href="#i-open"/></svg></a>
- <p id="switchGeo" class="note">Карта ждёт в соседней вкладке.</p>
+ <p id="switchGeo" class="note">Для игры на этом экране откройте «Запустить показ.command» на Mac.</p>
 </section>
 <section class="dark city incoming" data-call="2">
  <div class="copy"><div class="label ring">Входящий видеозвонок</div>
@@ -354,9 +360,13 @@ small{font-size:14px;line-height:1.4}
  <div class="tools"><label class="picker">Выбрать фото<input id="photoFile" type="file" accept="image/*" hidden></label><button type="button" id="clearPhoto">Убрать фото</button>
  <button type="button" id="example">Пример загадки</button></div>
  <img id="thumb" alt="Фото для показа" hidden>
- <label for="mapUrl">Ссылка Кирюхи на фотоигру</label>
+ <div id="externalGame">
+ <label for="mapUrl">Ссылка на фотоигру</label>
  <input id="mapUrl" type="url" placeholder="https://…">
- <small>Без ссылки откройте карту в отдельной вкладке сами. Без фото и загадки Снегурочка читает подсказку вслух. Фотография и текст остаются в этом браузере.</small>
+ <small>Для встроенной игры откройте «Запустить показ.command» на Mac.</small>
+ </div>
+ <button type="button" id="showGame" hidden>Перейти к фотоигре · экран 14</button>
+ <small>Без фото и загадки Снегурочка читает подсказку вслух. Фотография и текст остаются в этом браузере.</small>
  <p id="feedback" role="status"></p><div class="tools"><button id="save">Сохранить</button><button id="see">Показать подсказку</button><button type="button" id="cancel">Отмена</button></div>
  <small>← → листают показ. Пробел принимает звонок и ставит запись на паузу. F включает полный экран. S открывает настройки. Home или H возвращает к началу.</small>
  </form></dialog>
@@ -421,11 +431,45 @@ async function fullscreen(){
   catch{alert('Для полного экрана используйте меню браузера.')}
 }
 set('full',fullscreen);
+const builtInGame=document.documentElement.hasAttribute('data-fotomesto');
+const photoSlide=$('.geo'),photoIndex=slides.indexOf(photoSlide);
+let gameWindow=null;
+function photoScreen(scene){
+  if(!builtInGame)return;
+  const active=scene===photoSlide;
+  id('frame').classList.toggle('with-game',active);
+  if(!active){
+    // State lives on the Mac. Unmounting stops hidden maps and long polling.
+    gameWindow?.remove();
+    gameWindow=null;
+    return;
+  }
+  if(gameWindow)return;
+  gameWindow=document.createElement('iframe');
+  gameWindow.title='Где это было? Фотоигра';
+  gameWindow.src='/fotomesto';
+  gameWindow.id='photoGame';
+  photoSlide.append(gameWindow);
+}
+window.addEventListener('message',e=>{
+  if(!gameWindow||screenNo!==photoIndex||e.origin!==location.origin||e.source!==gameWindow.contentWindow)return;
+  if(e.data==='fotomesto:continue')go(photoIndex+1);
+  if(e.data==='fotomesto:previous')go(photoIndex-1);
+  if(e.data==='fotomesto:home')go(0);
+  if(e.data==='fotomesto:fullscreen')fullscreen();
+  if(e.data==='fotomesto:settings')prefs();
+});
+if(builtInGame){
+  id('externalGame').hidden=true;
+  id('showGame').hidden=false;
+  id('showGame').onclick=()=>{id('settings').close();go(photoIndex)};
+}
 function go(n){
   if(n<0||n>=slides.length)return;
   closeCall();clearInterval(timer);clearTimeout(stopped);screenNo=n;
   slides.forEach((s,i)=>s.hidden=i!==n);
   const scene=slides[n];id('frame').classList.toggle('night',scene.classList.contains('dark'));
+  photoScreen(scene);
   id('counter').textContent=pad(n+1)+' / '+slides.length;
   id('prev').disabled=n===0;id('next').disabled=n===slides.length-1;
   id('snow').hidden=!(scene.matches('.city,.quay,.hunt,.unlock')&&!reduced);
@@ -513,8 +557,17 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyF')fullscreen();
   if(e.code==='KeyS'&&!voice)prefs();
   if(e.key==='Escape'&&voice)closeCall();
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(screenNo+1)}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){
+    e.preventDefault();
+    if(gameWindow)gameWindow.contentWindow.postMessage('show:advance',location.origin);
+    else go(screenNo+1);
+  }
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(screenNo-1)}
+  if(e.code==='Space'&&gameWindow){
+    e.preventDefault();
+    gameWindow.contentWindow.postMessage('show:advance',location.origin);
+    return;
+  }
   if(e.code==='Space'){e.preventDefault();if(voice)toggle();else if(slides[screenNo].dataset.call)answer();else if(slides[screenNo].matches('.unlock'))id('openLock').click();else go(screenNo+1)}
 });
 const snow=id('snow'),ctx=snow.getContext('2d');snow.width=1600;snow.height=900;
@@ -528,7 +581,14 @@ function snowfall(ms){
   }
   requestAnimationFrame(snowfall)
 }
-applySettings();go(0);
+applySettings();
+function startSlide(){
+  if(location.hash==='#rules')return photoIndex-1;
+  if(location.hash==='#photo')return photoIndex;
+  return 0;
+}
+go(startSlide());
+window.addEventListener('hashchange',()=>go(startSlide()));
 if(!reduced)requestAnimationFrame(snowfall);
 </script>
 </body></html>

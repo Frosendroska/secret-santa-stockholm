@@ -304,3 +304,77 @@ dialog.large{max-width:none;max-height:none;width:100vw;height:100dvh;padding:0;
   .finder{right:60px;margin-left:0}
   .zoom{bottom:20px;gap:4px}
 }
+
+/* The host uses the deck's sky background and its navigation bar on slide 14. */
+body.in-show{
+  background:transparent;
+  --white:#fff0d6;
+  --gold:#ffcc71;
+  --muted:#c0d8dd;
+  --panel:#062b36ed;
+  --edge:#436068;
+  --heading:Georgia,'Times New Roman',serif;
+  --iris:var(--gold);
+  font-family:Arial,sans-serif;
+}
+.in-show main.host{width:91%;height:100dvh;padding:1.55vw 0 .6vw;display:flex;flex-direction:column}
+.in-show main.host.lobby{width:87%;display:grid;grid-template-columns:55% 40%;gap:5%;align-items:center;padding-top:1vw}
+.in-show .eyebrow{font:bold 1.16vw/1.2 Arial,sans-serif;text-transform:uppercase;letter-spacing:.18vw;color:var(--gold);margin-bottom:1.55vw}
+.in-show .welcome h1{font:bold 5.35vw/1.02 var(--heading);letter-spacing:-.24vw}
+.in-show .welcome p,.in-show .scan p{font:400 2vw/1.35 Arial,sans-serif;color:var(--white);text-wrap:pretty;margin:1.9vw 0 2.15vw;max-width:45vw}
+.in-show .guest-count,.in-show .show-actions{display:flex;align-items:center;gap:1vw}
+.in-show .guest-count{font-size:1.5vw;font-weight:600;gap:.7vw}
+.in-show .guest-count b{color:var(--gold)}
+.in-show .guest-count svg{width:1.8vw}
+.in-show .roster{margin:1vw 0 1.8vw;min-height:3.4vw;align-items:center;max-height:8vw;gap:.6vw}
+.in-show .roster>span{font:italic 1.8vw/1.3 Georgia,serif;color:#ffdd9e}
+.in-show .person{background:#0b3645;border:1px solid #47707f;padding:.3vw .5vw .3vw .3vw;font-size:1.3vw}
+.in-show .person .avatar{width:2.35vw;height:2.35vw;font:700 1.2vw Arial}
+.in-show .primary{padding:1.06vw 2.12vw;border-radius:4vw;min-height:0;font:700 1.65vw/1.3 Arial;color:#082e38}
+.in-show .primary:disabled{opacity:.68}
+.in-show .plain{font-size:1.3vw;color:var(--white)}
+.in-show .welcome .album-note{font-size:1.15vw;color:var(--muted);margin:1vw 0 0}
+.in-show .scan{text-align:center}
+.in-show .code{width:31vw;max-width:none;margin:auto;border-radius:2vw;box-shadow:0 12px 48px #00172166}
+.in-show .link{margin:1.5vw auto 0;color:var(--white);font:600 1.45vw/1.4 Arial;letter-spacing:.02em}
+.in-show header{min-height:0;height:3.6vw}
+.in-show header .logo{font-size:1.6vw;letter-spacing:-.05em}
+.in-show header .logo img{width:2.8vw}
+.in-show header .square{display:none}
+.in-show header .plain{padding:.5vw}
+.in-show .board,.in-show .summary{flex:1;min-height:0;height:auto;gap:1.25vw}
+.in-show .board{grid-template-columns:minmax(0,1fr) 24vw}
+.in-show .summary{grid-template-columns:1.32fr 1fr}
+.in-show .tracking,.in-show .standings{padding:1.5vw}
+.in-show .round-title{margin:.65vw 0 1.25vw}
+.in-show .round-title h2{font-size:2.4vw}
+.in-show h3{font-size:1.7vw}
+.in-show .round-title .secondary,.in-show .tracking .secondary,.in-show .map-foot .secondary{
+  padding:.65vw 1.2vw;font-size:1.17vw;min-height:0;background:#164253;border-color:#516e75
+}
+.in-show .table-head,.in-show .score-row{font-size:1.27vw;gap:.35vw;padding:.9vw .25vw}
+.in-show .tracking-list>div,.in-show .map-foot button{font-size:1.28vw}
+.in-show .map-foot{padding:.85vw 1.1vw}
+.in-show .finish{display:block;text-align:center;padding:1.4vw 0;background:none;box-shadow:none;aspect-ratio:auto;min-height:0;height:auto;margin:0;flex-shrink:0}
+.in-show .finish .kicker{justify-content:center;font-size:1.15vw}
+.in-show .finish h1{font-size:3.6vw;margin:.6vw 0}
+.in-show .champ{font-size:2.8vw;max-width:92%;margin:auto;line-height:1.1;max-height:6.3vw;overflow:auto}
+.in-show .final-list{padding:.35vw 1vw;width:62vw;max-width:none;overflow:auto;margin:.5vw auto 1.25vw;min-height:0}
+.in-show .standing{font-size:1.45vw;padding:.42vw 1vw}
+.in-show .standing .avatar{width:2.4vw;height:2.4vw;font:700 1.15vw Arial}
+.in-show .actions.centered{padding-bottom:.8vw;flex-shrink:0}
+@media(max-width:950px){
+  .in-show .location-view .geo{min-height:0}
+  .in-show .big-photo{height:100%}
+  .in-show .map-foot button small{font-size:11px}
+  .in-show .zoom button{width:32px;height:32px}
+  .in-show .table{margin:5px 0}
+  .in-show .person .icon{width:16px;height:16px}
+  .in-show .round-title .meta{font-size:1.55vw}
+  .in-show .map-foot button{font-size:1.2vw}
+  .in-show .map-foot button small{font-size:1vw}
+  .in-show .tracking-list>div{padding:.5vw 0}
+  .in-show .tracking .avatar{width:2.5vw;height:2.5vw;font-size:1.4vw}
+}
+
+html:has(body.in-show){color-scheme:normal;background:transparent}

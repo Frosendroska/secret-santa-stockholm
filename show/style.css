@@ -114,3 +114,9 @@ small{font-size:14px;line-height:1.4}
 #prefs,#full,#counter{opacity:1}
 .night #prefs,.night #full,.night #counter{filter:drop-shadow(0 1px 2px #07181b)}
 #frame.night footer{background:linear-gradient(transparent,#021723e8)}
+
+#externalGame:not([hidden]){display:grid;gap:10px}
+.with-game .geo{padding:0;animation:none}
+.with-game .geo>:not(iframe){display:none}
+#photoGame{position:absolute;inset:0 0 auto;width:100%;height:calc(100% - 5.65cqw);border:0;color-scheme:normal}
+#frame.with-game footer{background:#031d28;padding-top:.7cqw;padding-bottom:.8cqw;pointer-events:auto}

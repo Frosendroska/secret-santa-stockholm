@@ -1,6 +1,7 @@
 import {$,$$,main,modal,header,hero,esc,icon,button,logo,toast,dialog,confirmBox,avatar,friends,fmt,plural,km,country,point} from './ui.js'
 import {picker,mapHTML,resultsMap} from './map.js'
 import {prepare} from './prepare.js'
+import {inShow,showLobby} from './show.js'
 
 let state, dispose, screen='', sending=false, requestId=0, lastApplied=0
 const headers={'X-FotoMesto':'1','X-View':location.pathname==='/play'?'phone':'auto'}
@@ -65,6 +66,7 @@ function invite(){
     </div></section>`:`<section class="panel"><h2>Подключите Wi-Fi</h2><p>На ноутбуке нет подключения к локальной сети. Подключитесь к Wi-Fi и заново запустите «Играть.command».</p></section>`
 }
 function lobby() {
+  if(inShow)return showLobby(state)
   const n=state.players.length
   const info=state.count?`${icon('photo',18)} ${state.count} ${plural(state.count,'раунд','раунда','раундов')}<i></i>${icon('target',18)} До 5 000 очков за раунд`:
     `${icon('info',18)} Нет альбома. Сохраните фото в «Подготовить фото.command».`
@@ -152,6 +154,13 @@ function results() {
     </section></div>`
   dispose=resultsMap(main,state.result,state.players)
 }
+function finalActions() {
+  if(inShow)return `<div class="actions centered">
+    <button class="primary" data-a="continue">К звонку Лося ${icon('arrow')}</button>
+    <button class="plain" data-a="quit">Сыграть ещё</button>
+  </div>`
+  return '<div class="actions centered"><button class="primary" data-a="reset">Вернуться в комнату '+icon('arrow')+'</button></div>'
+}
 function final() {
   const host=state.role==='host', people=rank(), winners=people.filter(p=>p.total===people[0].total)
   let place=0
@@ -162,7 +171,7 @@ function final() {
       if(!i||people[i-1].total>p.total)place=i+1
       return `<div class="standing ${p.id===state.me?'own':''}"><strong>${place}</strong>${avatar(p,38)}<b>${esc(p.name)}${p.id===state.me?' (вы)':''}</b><span>${fmt(p.total)} очк.</span></div>`
     }).join('')}</div>
-    ${host?'<div class="actions centered"><button class="primary" data-a="reset">Вернуться в комнату '+icon('arrow')+'</button></div>':''}`
+    ${host?finalActions():''}`
 }
 function render() {
   const host=state.role==='host', prep=state.role==='prepare'

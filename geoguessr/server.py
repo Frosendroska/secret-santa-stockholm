@@ -24,6 +24,7 @@ from tiles import Tiles, TileError
 BASE = Path(__file__).resolve().parent
 STATIC = BASE / "static"
 ROOT = BASE / "private"
+DECK = BASE.parent / "output" / "01-show" / "index.html"
 LIMIT = 64 * 1024**2
 
 
@@ -37,7 +38,9 @@ def lan_address():
 
 
 class Application:
-    def __init__(self, prep, addr, port, root, media):
+    def __init__(self, prep, addr, port, root, media, show=False):
+        self.show = show
+        self.mode = "prepare" if prep else "show" if show else "play"
         self.prep, self.root = prep, root
         self.local = f"http://127.0.0.1:{port}"
         self.link = f"http://{addr}:{port}" if addr else ""
@@ -100,9 +103,18 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", cache)
         self.send_header("X-Content-Type-Options", "nosniff")
-        self.send_header("X-Frame-Options", "DENY")
-        self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; "
-                         "style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+        # Only the local presenter can frame the game, and only from this origin.
+        embedded = self.app.show and self.host and self.route == "/fotomesto"
+        self.send_header("X-Frame-Options", "SAMEORIGIN" if embedded else "DENY")
+        ancestors = "'self'" if embedded else "'none'"
+        policy = ("default-src 'self'; style-src 'self' 'unsafe-inline'; "
+                  f"frame-ancestors {ancestors}; base-uri 'none'; form-action 'self'; ")
+        if self.app.show and self.host and self.route == "/":
+            # The packaged deck has one inline script, local image previews and embedded audio.
+            policy += "script-src 'unsafe-inline'; img-src 'self' data: blob:; media-src data:; "
+        else:
+            policy += "img-src 'self' data:; "
+        self.send_header("Content-Security-Policy", policy)
         if getattr(self, "issue_cookie", False):
             self.send_header("Set-Cookie", f"player={self.token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=86400")
         self.end_headers()
@@ -158,7 +170,14 @@ class Handler(BaseHTTPRequestHandler):
     def get(self):
         app, path = self.app, self.route
         if path == "/api/status" and self.host:
-            return self.reply({"app": "FotoMesto", "mode": "prepare" if app.prep else "play"})
+            return self.reply({"app": "FotoMesto", "mode": app.mode})
+        if app.show and self.host:
+            if path == "/":
+                # Keep the downloadable file self-contained and unaware of any private album.
+                page = DECK.read_bytes().replace(b'<html lang="ru">', b'<html lang="ru" data-fotomesto>', 1)
+                return self.send(page, "text/html; charset=utf-8")
+            if path == "/fotomesto":
+                return self.file(STATIC / "index.html")
         if path in ("/", "/play"):
             return self.file(STATIC / "index.html")
         if path.startswith("/static/"):
@@ -235,13 +254,16 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["prepare", "play"])
+    parser.add_argument("mode", choices=["prepare", "play", "show"])
     parser.add_argument("--port", type=int)
     parser.add_argument("--no-open", action="store_true")
     parser.add_argument("--address", type=ipaddress.IPv4Address)
     args = parser.parse_args()
     prep = args.mode == "prepare"
-    port = args.port or (8766 if prep else 8765)
+    show = args.mode == "show"
+    if show and not DECK.is_file():
+        sys.exit("Не найден файл показа output/01-show/index.html.")
+    port = args.port or {"prepare": 8766, "play": 8765, "show": 8000}[args.mode]
     addr = None if prep else (str(args.address) if args.address else lan_address())
     os.umask(0o077)
     ROOT.mkdir(exist_ok=True)
@@ -264,7 +286,7 @@ def main():
             connection.close()
         sys.exit(f"Порт {port} уже занят. Закройте приложение, которое его использует, или укажите другой порт.")
     network = Server((addr, port), Handler) if addr else None
-    local.app = app = Application(prep, addr, port, ROOT, ROOT / "media")
+    local.app = app = Application(prep, addr, port, ROOT, ROOT / "media", show=show)
     if network:
         network.app = app
         threading.Thread(target=network.serve_forever, daemon=True).start()

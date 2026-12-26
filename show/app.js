@@ -59,11 +59,45 @@ async function fullscreen(){
   catch{alert('Для полного экрана используйте меню браузера.')}
 }
 set('full',fullscreen);
+const builtInGame=document.documentElement.hasAttribute('data-fotomesto');
+const photoSlide=$('.geo'),photoIndex=slides.indexOf(photoSlide);
+let gameWindow=null;
+function photoScreen(scene){
+  if(!builtInGame)return;
+  const active=scene===photoSlide;
+  id('frame').classList.toggle('with-game',active);
+  if(!active){
+    // State lives on the Mac. Unmounting stops hidden maps and long polling.
+    gameWindow?.remove();
+    gameWindow=null;
+    return;
+  }
+  if(gameWindow)return;
+  gameWindow=document.createElement('iframe');
+  gameWindow.title='Где это было? Фотоигра';
+  gameWindow.src='/fotomesto';
+  gameWindow.id='photoGame';
+  photoSlide.append(gameWindow);
+}
+window.addEventListener('message',e=>{
+  if(!gameWindow||screenNo!==photoIndex||e.origin!==location.origin||e.source!==gameWindow.contentWindow)return;
+  if(e.data==='fotomesto:continue')go(photoIndex+1);
+  if(e.data==='fotomesto:previous')go(photoIndex-1);
+  if(e.data==='fotomesto:home')go(0);
+  if(e.data==='fotomesto:fullscreen')fullscreen();
+  if(e.data==='fotomesto:settings')prefs();
+});
+if(builtInGame){
+  id('externalGame').hidden=true;
+  id('showGame').hidden=false;
+  id('showGame').onclick=()=>{id('settings').close();go(photoIndex)};
+}
 function go(n){
   if(n<0||n>=slides.length)return;
   closeCall();clearInterval(timer);clearTimeout(stopped);screenNo=n;
   slides.forEach((s,i)=>s.hidden=i!==n);
   const scene=slides[n];id('frame').classList.toggle('night',scene.classList.contains('dark'));
+  photoScreen(scene);
   id('counter').textContent=pad(n+1)+' / '+slides.length;
   id('prev').disabled=n===0;id('next').disabled=n===slides.length-1;
   id('snow').hidden=!(scene.matches('.city,.quay,.hunt,.unlock')&&!reduced);
@@ -151,8 +185,17 @@ document.addEventListener('keydown',e=>{
   if(e.code==='KeyF')fullscreen();
   if(e.code==='KeyS'&&!voice)prefs();
   if(e.key==='Escape'&&voice)closeCall();
-  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(screenNo+1)}
+  if(e.key==='ArrowRight'||e.key==='PageDown'){
+    e.preventDefault();
+    if(gameWindow)gameWindow.contentWindow.postMessage('show:advance',location.origin);
+    else go(screenNo+1);
+  }
   if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(screenNo-1)}
+  if(e.code==='Space'&&gameWindow){
+    e.preventDefault();
+    gameWindow.contentWindow.postMessage('show:advance',location.origin);
+    return;
+  }
   if(e.code==='Space'){e.preventDefault();if(voice)toggle();else if(slides[screenNo].dataset.call)answer();else if(slides[screenNo].matches('.unlock'))id('openLock').click();else go(screenNo+1)}
 });
 const snow=id('snow'),ctx=snow.getContext('2d');snow.width=1600;snow.height=900;
@@ -166,5 +209,12 @@ function snowfall(ms){
   }
   requestAnimationFrame(snowfall)
 }
-applySettings();go(0);
+applySettings();
+function startSlide(){
+  if(location.hash==='#rules')return photoIndex-1;
+  if(location.hash==='#photo')return photoIndex;
+  return 0;
+}
+go(startSlide());
+window.addEventListener('hashchange',()=>go(startSlide()));
 if(!reduced)requestAnimationFrame(snowfall);
