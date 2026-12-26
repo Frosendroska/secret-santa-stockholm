@@ -29,78 +29,121 @@
  <button class="accept"><svg><use href="#i-video"/></svg>Ответить</button>
  </div>
 </section>
-<section class="paper" data-art="teams">
- <div class="label">Новогодняя смена</div><h2>Красные<br>и Синие колпаки</h2>
- <p>Разделитесь на две команды. Придумайте свой боевой клич и покажите, как ваша бригада встречает Новый год.</p>
- <p class="note">У вас минута. Первыми кричат Красные!</p>
+<section class="dark sky sort" id="sort">
+ <div class="label">Выпуск Академии гномов</div>
+ <h2 id="sortTitle">Семеро на старте</h2>
+ <div id="company" aria-label="Семь гномов"></div>
+ <button id="mix" class="action"><i class="elf e7"></i><span>Перемешать команды</span></button>
+ <div id="sorted" hidden><div class="pair"><b data-team="0"></b><b data-team="1"></b></div>
+ <button class="action" id="namesNext">Придумать названия <svg><use href="#i-r"/></svg></button></div>
+</section>
+<section class="dark sky naming">
+ <div class="label">Разминка</div><h2>Как вас объявить?</h2>
+ <p>Придумайте название своей команды. Лось запишет его в ведомость.</p>
+ <form id="names">
+ <div class="pair">
+ <label><span class="lineup" data-row="0"></span><small>Красные</small><input type="text" autocomplete="off" placeholder="Название команды" maxlength="20" required></label>
+ <label><span class="lineup" data-row="1"></span><small>Синие</small><input type="text" autocomplete="off" placeholder="Название команды" maxlength="20" required></label>
+ </div>
+ <button class="action" type="submit">Начать экзамен <svg><use href="#i-r"/></svg></button>
+ </form>
+</section>
+<section class="dark sky chapter">
+ <div class="label">Испытание 1 из 5</div><h2>Слепой<br>архитектор</h2>
+ <p>Проверяем, как вы понимаете друг друга.</p><div class="seal">01</div>
 </section>
 <section class="paper" data-art="architect">
- <div class="label">01 / Общение</div><h2>Слепой<br>архитектор</h2>
+ <div class="label">01 / Правила</div><h2>Чертёж<br>на слух</h2>
  <p>От каждой команды играют трое. Наблюдатель запоминает чертёж и шепчет связному, что увидел. Связной передаёт всё художнику и выходит.</p>
  <p>Художник по памяти рисует фигуры и подписывает цвета буквами.</p>
  <p class="note">В нужной клетке по баллу за форму и цвет. Максимум 16 баллов.</p>
 </section>
-<section class="dark sky">
- <div class="label">01 / План на 2 минуты</div><h2>Как будем запоминать?</h2>
- <p>Выберите тройку и договоритесь, как называть клетки и цвета.<br>Передавать чертёж можно только шёпотом, без записей и жестов.</p>
- <dl><dt>30 с</dt><dd>Два наблюдателя вместе смотрят на экран.</dd>
- <dt>60 с</dt><dd>Каждый шепчет своему связному. Связные сидят спиной к экрану.</dd>
- <dt>30 с</dt><dd>Связные идут к художникам в разные комнаты и передают услышанное.</dd>
- <dt>90 с</dt><dd>Художники остаются одни и рисуют.</dd></dl>
+<section class="dark sky timed" data-time="120">
+ <div class="label">01 / Стратегия</div><h2>Кто что<br>запоминает?</h2>
+ <p>Выберите тройку. Договоритесь, как называть клетки и цвета. Никаких записей и жестов.</p>
+ <p class="note">Художники с бланками уходят в разные комнаты. Связные сидят спиной к экрану.</p>
 </section>
-<section class="dark sky diagram">
- <div class="label">01 / Чертёж</div><h2>Запоминайте!</h2><p>На экран смотрят<br>только наблюдатели.</p>
- <div id="count">30</div><p class="seconds">секунд</p><div id="board" aria-label="Поле четыре на четыре">@@board@@</div>
+<section class="dark sky timed diagram" data-time="30">
+ <div class="label">01 / Наблюдатели</div><h2>Запоминайте!</h2>
+ <div id="board" hidden>@@board@@</div><div id="cover">Только два наблюдателя<br>смотрят на экран.</div>
 </section>
-<section class="dark sky">
- <div class="label">01 / Передача и проверка</div><h2>Теперь шёпотом</h2>
- <dl><dt>60 с</dt><dd>Наблюдатель шепчет связному.</dd><dt>30 с</dt><dd>Связной шепчет художнику и выходит.</dd><dt>90 с</dt><dd>Художник рисует до восьми фигур. Одна клетка — одна фигура.</dd></dl>
- <p class="note">Сдайте оба чертежа Деду Морозу.<br>В каждой верной клетке считаем форму и цвет отдельно.</p>
+<section class="dark sky timed" data-time="60">
+ <div class="label">01 / Первый шёпот</div><h2>Наблюдатели,<br>ваш выход</h2>
+ <p>Расскажите своим связным, где какая фигура и какого она цвета.</p>
+ <p class="note">Только шёпотом. Художники ждут в своих комнатах.</p>
+</section>
+<section class="dark sky timed" data-time="60">
+ <div class="label">01 / Второй шёпот</div><h2>Связные,<br>к художникам!</h2>
+ <p>Передайте всё, что запомнили, на ухо художникам и выйдите из комнаты.</p>
+ <p class="note">Отсчёт начнётся, когда оба связных будут на месте. Рисовать пока рано.</p>
+</section>
+<section class="dark sky timed" data-time="60">
+ <div class="label">01 / Рисунок</div><h2>Художники,<br>за дело!</h2>
+ <p>Нарисуйте до восьми фигур. В каждой клетке только одна фигура. Подпишите цвет буквой.</p>
+ <p class="note">По сигналу отложите ручки и сдайте чертежи.</p>
+</section>
+<section class="dark sky results">
+ <div class="label">01 / Проверка</div><h2>Что дошло до бумаги?</h2><p>Дед Мороз и Снегурочка сверяют оба чертежа с оригиналом.</p>
+ <div class="rails"></div>
+ <p class="note">В каждой нужной клетке отдельно считаем форму и цвет.<br>Восемь фигур — до 16 баллов.</p>
+</section>
+<section class="dark sky chapter">
+ <div class="label">Испытание 2 из 5</div><h2>Верёвки и<br>новогодняя почта</h2><p>Проверяем смекалку и логику.</p><div class="seal">02</div>
 </section>
 <section class="paper" data-art="rope">
- <div class="label">02 / Смекалка и логика</div><h2>Две станции</h2>
- <p><b class="red">Красные</b> идут к Деду Морозу. Двум гномам предстоит распутать верёвки. Остальные подсказывают.</p>
- <p><b class="blue">Синие</b> идут к Снегурочке. На новогодней почте надо восстановить маршрут и код доставки.</p>
+ <div class="label">02 / Две станции</div><h2>Кто куда?</h2>
+ <p><b data-team="0" class="red"></b><br>К Деду Морозу. Двое распутывают верёвки, остальные подсказывают.</p>
+ <p><b data-team="1" class="blue"></b><br>К Снегурочке. На почте нужно восстановить маршрут и код доставки.</p>
  <p class="note">Через 15 минут меняемся. На каждой станции побеждают самые быстрые.</p>
 </section>
 <section class="dark quay">
  <div class="label">02 / Верёвки и почта</div><h2>Тише! Гномы<br>работают</h2>
  <p>Закончили раньше?<br>Оставайтесь в своей комнате.<br>Лось тоже ещё распутывается.</p>
 </section>
+<section class="dark sky chapter">
+ <div class="label">Испытание 3 из 5</div><h2>Переверни<br>льдину</h2><p>Проверяем, как вы работаете вместе.</p><div class="seal">03</div>
+</section>
 <section class="paper" data-art="towel">
- <div class="label">03 / Работа в команде</div><h2>Переверни<br>льдину</h2>
- <p>На каждое полотенце встают трое. Переверните его, оставаясь на нём. Ступили на пол? Начинайте заново.</p>
+ <div class="label">03 / Гонка на льду</div><h2>Все на льдину!</h2>
+ <p>На каждое полотенце встают трое. Переверните его, оставаясь на нём. Коснулись пола? Начинайте заново.</p>
  <p>Не прыгайте, не поднимайте друг друга и не опирайтесь на мебель.</p>
- <p class="note">Победит тройка, которая первой расправит полотенце изнанкой вверх и встанет на него. Лимит 5 минут.</p>
+ <p class="note">Победит тройка, которая первой окажется на расправленной изнанке. У вас 5 минут.</p>
+</section>
+<section class="dark sky chapter">
+ <div class="label">Испытание 4 из 5</div><h2>Продайте<br>за миллион!</h2><p>Проверяем артистизм.</p><div class="seal">04</div>
 </section>
 <section class="paper" data-art="sell">
- <div class="label">04 / Артистизм</div><h2>Продайте<br>за миллион!</h2>
- <p>В санях осталось место для одной вещи. Лось согласен заплатить за неё миллион долларов. Убедите его, что именно ваша вещь нужна в полёте.</p>
- <p class="note">В рекламе играет вся команда.<br>Жюри — Дед Мороз и Снегурочка.</p>
+ <div class="label">04 / Реклама</div><h2>Удивите Лося</h2>
+ <p>В санях осталось место для одной вещи. Лось готов отдать за неё миллион долларов. Убедите его, что ваша находка нужна в полёте.</p>
+ <p>У вас десять минут на подготовку и три минуты на выступление.</p>
+ <p class="note">Оценки ставят Дед Мороз и Снегурочка.</p>
 </section>
-<section class="dark sky">
- <div class="label">04 / На подготовку 7 минут</div><h2>Чем удивим Лося?</h2>
- <dl><dt>01</dt><dd>Найдите роль каждому. Можно сыграть даже сам товар.</dd>
- <dt>02</dt><dd>Придумайте вещи неожиданное назначение.</dd>
- <dt>03</dt><dd>Покажите как можно больше разных способов её использовать.</dd>
- <dt>04</dt><dd>Добавьте артистизма. Сценка, песня, телешоу? Решать вам.</dd></dl>
- <p class="note">Выступление на 2:30–3:00 получит больше баллов за время.<br>Через три минуты прозвучит сигнал.</p>
+<section class="dark sky timed rubric" data-time="600">
+ <div class="label">04 / Подготовка</div><h2>Как удивить Лося?</h2>
+ <dl><dt>01</dt><dd>Дайте роль каждому.</dd><dt>02</dt><dd>Придумайте оригинальную историю.</dd><dt>03</dt><dd>Покажите три понятных способа использовать вещь.</dd><dt>04</dt><dd>Покажите свой артистизм.</dd><dt>05</dt><dd>Добавьте юмора. Рассмешите Лося!</dd></dl>
 </section>
-<section class="dark city"><div class="label">04 / Прямой эфир</div><h2>Миллион<br>на кону!</h2>
- <p>Сцена ваша. У каждой команды<br>по три минуты на рекламу.</p>
- <p class="note">Лось смотрит из саней.</p>
+<section class="dark sky timed pitch" data-time="180">
+ <div class="label">04 / Первый рекламный эфир</div><h2 data-team="0"></h2>
+ <div class="lineup" data-row="0"></div><p class="note">Сцена ваша. Лось смотрит из саней.</p>
+</section>
+<section class="dark sky timed pitch" data-time="180">
+ <div class="label">04 / Второй рекламный эфир</div><h2 data-team="1"></h2>
+ <div class="lineup" data-row="1"></div><p class="note">Лось всё ещё держится. У вас три минуты.</p>
+</section>
+<section class="dark sky chapter">
+ <div class="label">Испытание 5 из 5</div><h2>Где это было?</h2><p>Проверяем знание географии.</p><div class="seal">05</div>
 </section>
 <section class="paper" data-art="photo">
- <div class="label">05 / География</div><h2>Где это было?</h2>
+ <div class="label">05 / ФотоМесто</div><h2>Вспомнить всё</h2>
  <p>Лось перепутал адреса. Остались только снимки из наших поездок и посиделок.</p>
- <p>Каждый играет за себя. Посмотрите на фото и отметьте на телефоне место съёмки. Когда все ответят, откроем карту с метками.</p>
- <p class="note">Чем ближе метка, тем больше очков. Максимум за фото — 5 000 очков.</p>
+ <p>Каждый играет за себя. С телефона отметьте место съёмки. Когда все ответят, откроем карту с метками.</p>
+ <p class="note">Чем ближе метка, тем больше очков. Максимум за фото — 5 000 очков. Личный зачёт ведём отдельно.</p>
 </section>
 <section class="dark sky geo">
- <div class="label">05 / Фотоигра</div><h2>Снегурочка,<br>первый кадр!</h2>
- <p>Сначала каждый ставит метку. Потом открываем правильную точку и вспоминаем, что мы там вообще делали.</p>
- <a id="openGeo" class="action" target="_blank" rel="noopener noreferrer" hidden>Открыть карту <svg><use href="#i-open"/></svg></a>
- <p id="switchGeo" class="note">Для игры на этом экране откройте «Запустить показ.command» на Mac.</p>
+ <div class="label">05 / ФотоМесто</div><h2>Снегурочка, первый кадр!</h2>
+ <p>Подключитесь к общей сети Wi-Fi. Каждый гном сканирует QR-код на своём телефоне и выбирает себе псевдоним.</p>
+ <a id="openGeo" class="action" target="_blank" rel="noopener noreferrer" hidden>Открыть ФотоМесто <svg><use href="#i-open"/></svg></a>
+ <p id="switchGeo" class="note">Для игры прямо в показе откройте «Запустить показ.command» на Mac.</p>
 </section>
 <section class="dark city incoming" data-call="2">
  <div class="copy"><div class="label ring">Входящий видеозвонок</div>
@@ -108,9 +151,9 @@
  <button class="accept"><svg><use href="#i-video"/></svg>Ответить</button></div>
 </section>
 <section class="dark sky hunt">
- <div class="label">Общее задание</div><h2>Где ключ?</h2>
+ <div class="label">Одна команда</div><h2>Подсказка Лося</h2>
  <p id="clue"></p><div id="hintpic"></div>
- <p class="note">Теперь вы одна команда.<br>Нашли ключ? Несите его к мешку!</p>
+
 </section>
 <section class="dark sky unlock">
  <div class="label">У мешка Тайного Санты</div><h2 id="lockTitle">Ключ на месте?</h2>
@@ -120,7 +163,7 @@
 </section>
 <section class="paper" data-art="gifts">
  <div class="label">Первая новогодняя смена</div><h2>С Новым годом,<br>помощники!</h2>
- <p>Эликсиры силы готовы к выдаче. Лось записал, кто чем отличился сегодня.</p>
+ <p>Мешок открыт! Пока вы сдавали экзамен, Лось записал, кто чем отличился.</p>
  <p class="note">Дед Мороз и Снегурочка, кому вручим первую награду?</p>
 </section>
 </main>
@@ -143,20 +186,20 @@
 </div>
 <dialog id="settings">
  <form id="form"><h3>Перед показом</h3>
- <label for="riddle">Загадка Лося на экране 16</label>
+ <label for="riddle">Загадка Лося на экране 26</label>
  <textarea id="riddle" rows="3" maxlength="160" placeholder="Напишите подсказку или выберите фотографию"></textarea>
  <div class="tools"><label class="picker">Выбрать фото<input id="photoFile" type="file" accept="image/*" hidden></label><button type="button" id="clearPhoto">Убрать фото</button>
  <button type="button" id="example">Пример загадки</button></div>
  <img id="thumb" alt="Фото для показа" hidden>
  <div id="externalGame">
- <label for="mapUrl">Ссылка на фотоигру</label>
- <input id="mapUrl" type="url" placeholder="https://…">
- <small>Для встроенной игры откройте «Запустить показ.command» на Mac.</small>
+ <label for="mapUrl">Адрес ведущего в «ФотоМесте»</label>
+ <input id="mapUrl" type="url" placeholder="http://127.0.0.1:8765">
+ <small>Без ссылки откройте карту в отдельной вкладке сами.</small>
  </div>
- <button type="button" id="showGame" hidden>Перейти к фотоигре · экран 14</button>
- <small>Без фото и загадки Снегурочка читает подсказку вслух. Фотография и текст остаются в этом браузере.</small>
+ <button type="button" id="showGame" hidden>Перейти к фотоигре · экран 24</button>
+ <small>Без фото и загадки экран останется свободным, а Дед Мороз зачитает подсказку. Фотография и текст остаются в этом браузере.</small>
  <p id="feedback" role="status"></p><div class="tools"><button id="save">Сохранить</button><button id="see">Показать подсказку</button><button type="button" id="cancel">Отмена</button></div>
- <small>← → листают показ. Пробел принимает звонок и ставит запись на паузу. F включает полный экран. S открывает настройки. Home или H возвращает к началу.</small>
+ <small>← → листают показ. Пробел управляет звонком или таймером. F включает полный экран. S открывает настройки. Home или H возвращает к началу.</small>
  </form></dialog>
 <script>const voices=@@voices@@;@@js@@</script>
 </body></html>

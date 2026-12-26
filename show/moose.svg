@@ -31,6 +31,19 @@
 </g>
 <g id="head">
  <use xlink:href="#horn"/><use xlink:href="#horn" transform="translate(1000 0) scale(-1 1)"/>
+ <g id="report" style="display:none">
+   <path d="M898 112Q920 120 938 104M901 114L883 206 934 114" fill="none" stroke="#a51e19" stroke-width="8" stroke-linecap="round"/>
+   <path d="M898 112Q920 120 938 104M901 114L883 206 934 114" fill="none" stroke="#ffedbc" stroke-dasharray="4 9" stroke-width="5"/>
+   <g transform="translate(883 207) rotate(9)">
+     <path d="M-59 -15H59V131L42 148H-59Z" fill="#ffefc2" stroke="#702b1b" stroke-width="5"/>
+     <path d="M42 148V130H59" stroke="#a45829" stroke-width="3" fill="#daaa56"/>
+     <circle cx="0" cy="-2" r="6" fill="#702b1b" stroke="#e7ac39" stroke-width="3"/>
+     <path stroke="#b7291b" stroke-width="6" d="M-41 18H41"/>
+     <path stroke="#a37b58" stroke-width="4" d="M-15 40H38M-15 60H35M-15 80H40M-15 100H31M-15 120H40"/>
+     <path fill="none" stroke="#096c54" stroke-linejoin="round" stroke-width="5" d="M-46 36l7 7 11-13M-46 56l7 7 11-13M-46 76l7 7 11-13M-46 96l7 7 11-13M-46 116l7 7 11-13"/>
+     <g transform="translate(20 110) rotate(-17)"><circle r="26" stroke="#bd2b1d" stroke-width="4" fill="#ffefd7"/><use xlink:href="#flake" fill="#bd2b1d" transform="scale(.68)"/></g>
+   </g>
+ </g>
  <g id="earL"><use xlink:href="#ear"/></g><g id="earR"><use xlink:href="#ear" transform="translate(1000 0) scale(-1 1)"/></g>
  <path d="M357 322C350 198 435 179 481 185Q441 157 424 184Q428 143 500 163Q502 137 481 136Q536 123 539 171Q573 142 588 161L558 183C642 194 652 271 644 335L665 412 649 408 663 469 639 457Q631 581 500 611Q369 581 361 457L337 469 351 408 335 412Z" stroke="#4f241d" stroke-width="7" fill="url(#cheek)"/>
  <path d="M396 253Q424 185 498 196L479 185 526 193Q587 164 613 241Q566 202 515 231L536 207 450 226 465 209Q429 215 396 253" fill="#81371d"/>

@@ -33,7 +33,10 @@ def board():
     for row,col,shape,c in json.loads(Path('boards.json').read_text())[0]:
         svg+=f'<g data-cell="{row},{col},{shape},{c}" transform="translate({col*100-50} {row*100-50})"><path fill="{colors[c]}" d="{paths[shape]}"/><text x="44" y="43" font-size="16" text-anchor="end" font-family="Georgia" font-weight="bold">{c}</text></g>'
     return svg+'</svg>'
-css=':root{'+''.join('--'+name+':url('+artwork(name)+');' for name in 'stockholm winter sky teams gifts towel quay studio'.split())+'}'+(src/'style.css').read_text()
+css=':root{'+''.join('--'+name+':url('+artwork(name)+');' for name in 'stockholm winter sky gifts towel quay studio'.split())+'}'+(src/'style.css').read_text()
+for k in 'ab':
+    webp=ff('-i','assets/cast-'+k+'.png','-frames:v',1,'-c:v','libwebp','-quality',92,'-f','webp','pipe:1')
+    css=css.replace('var(--cast-'+k+')','url('+data('image/webp',webp)+')')
 parts={name:(src/(name+'.svg')).read_text() for name in ('lock','key','moose')}
 parts.update(js=(src/'app.js').read_text(),css=css,board=board(),voices=json.dumps([voice(1),voice(2)],ensure_ascii=False,separators=(',',':')))
 html=(src/'index.html').read_text()
