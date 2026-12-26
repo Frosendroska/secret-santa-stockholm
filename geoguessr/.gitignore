@@ -1,0 +1,13 @@
+.fotomesto/
+__pycache__/
+.DS_Store
+*.pyc
+.idea/
+/private/
+
+# Только стандартные значки Leaflet.
+!/static/vendor/images/layers-2x.png
+!/static/vendor/images/layers.png
+!/static/vendor/images/marker-icon-2x.png
+!/static/vendor/images/marker-icon.png
+!/static/vendor/images/marker-shadow.png
