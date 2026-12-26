@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 278">
+ <defs>
+ <linearGradient id="gold" x1="0" x2="0.1" y1="0" y2="1"><stop stop-color="#ffe89b"/><stop offset=".45" stop-color="#ffbf43"/><stop offset="1" stop-color="#df791e"/></linearGradient>
+ </defs>
+ <g fill="url(#gold)" stroke="#42261d" stroke-width="8" stroke-linejoin="round">
+ <path d="M254 109H284V89H316V109H702V96H738V115Q758 140 738 165V179H708V242H664V204H634V242H586V172H316V191H284V172H254A130 130 0 1 1 254 109Z"/>
+ <path d="M284 109V172M316 109V172M586 172H708M702 109V173" fill="none" stroke="#ad531f" stroke-width="5"/>
+ <circle cx="128" cy="140" r="104" fill="#b02021" stroke="#982d1b" stroke-width="5"/>
+ </g>
+ <path d="M128 50 146 99 191 77 169 122 218 140 169 158 191 203 146 181 128 230 110 181 65 203 87 158 38 140 87 122 65 77 110 99Z" fill="#ffdc72"/>
+ <circle cx="128" cy="140" r="40" fill="#fff2b0"/>
+ <path fill="#cb3120" d="M128 166C77 134 114 101 128 125C142 101 179 134 128 166Z"/>
+ <path d="M333 125H681M296 100V176M714 113V144" stroke="#fff3ba" stroke-width="9" stroke-linecap="round"/>
+ <path d="M343 151H680" stroke="#b65c1c" stroke-width="5" stroke-dasharray="4 10" stroke-linecap="round"/>
+ <path d="M21 136A107 108 0 0 1 170 40" stroke="#fff2b0" stroke-width="7" stroke-linecap="round" fill="none"/>
+</svg>

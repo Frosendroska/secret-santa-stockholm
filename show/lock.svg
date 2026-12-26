@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 510">
+ <defs>
+ <linearGradient id="red" x1="0" x2="0.3" y1="0" y2="1"><stop stop-color="#f34729"/><stop offset="1" stop-color="#a31621"/></linearGradient>
+ <linearGradient id="brass" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#ffed99"/><stop offset=".52" stop-color="#f7ad3d"/><stop offset="1" stop-color="#cf6b1a"/></linearGradient>
+ <path id="floret" d="M0-32 6-14 22-22 14-6 32 0 14 6 22 22 6 14 0 32-6 14-22 22-14 6-32 0-14-6-22-22-6-14Z"/>
+ <g id="sprig" fill="#ffdd83"><path d="M94 278Q48 338 96 400M75 310 56 293M76 361 54 373" stroke="#ffe190" stroke-width="4" fill="none"/>
+ <path d="M77 302Q69 272 104 259Q101 284 77 302M75 316Q84 282 107 305Q99 319 75 316M69 338Q49 338 52 312Q68 316 69 338M72 344Q75 317 98 327Q97 342 72 344M74 356Q84 335 101 358Q93 366 74 356M78 371Q59 364 49 391Q71 392 78 371M85 384Q112 369 107 395Q91 396 85 384"/>
+ <circle cx="54" cy="290" r="7"/><circle cx="97" cy="408" r="6"/></g>
+ </defs>
+ <g id="shackle" fill="none"><path d="M116 254V172a134 134 0 1 1 268 0v82" stroke="#3b2420" stroke-width="73"/><path d="M116 254V172a134 134 0 1 1 268 0v82" stroke="url(#brass)" stroke-width="60"/><path d="M100 217V171A150 149 0 0 1 390 117" stroke="#fff1ba" stroke-width="10" stroke-linecap="round"/><path d="M139 211V170A111 112 0 0 1 361 170V211" stroke="#ae511a" stroke-width="6"/></g>
+ <path d="M52 190H448Q489 190 489 231V412Q489 440 460 448L273 499Q250 505 227 499L40 448Q11 440 11 412V231Q11 190 52 190Z" fill="url(#brass)" stroke="#3b2420" stroke-width="8"/>
+ <path d="M53 210H447Q470 210 470 233V410Q470 426 452 430L262 481Q250 484 238 481L48 430Q30 426 30 410V233Q30 210 53 210Z" fill="url(#red)" stroke="#8f301b" stroke-width="4"/>
+ <path d="M48 241H452M110 424L250 461 390 424" stroke="#ffdfa1" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 11" fill="none"/>
+ <g fill="#fff2b0"><use xlink:href="#floret" transform="translate(250 340) scale(3.55)"/><use xlink:href="#floret" transform="translate(141 274) scale(.66)"/><use xlink:href="#floret" transform="translate(359 274) scale(.66)"/><use xlink:href="#floret" transform="translate(141 392) scale(.55)"/><use xlink:href="#floret" transform="translate(359 392) scale(.55)"/></g>
+ <use xlink:href="#sprig"/><use xlink:href="#sprig" transform="translate(500 0) scale(-1 1)"/>
+ <circle cx="250" cy="340" r="81" fill="url(#brass)" stroke="#872926" stroke-width="4"/>
+ <circle cx="250" cy="340" r="70" fill="none" stroke="#fff2b0" stroke-width="4" stroke-dasharray="3 7"/>
+ <path d="M236 343a32 32 0 1 1 28 0L276 388H224Z" stroke="#ffec97" stroke-width="5" fill="#132f39"/>
+</svg>

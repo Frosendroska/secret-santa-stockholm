@@ -1,6 +1,6 @@
 # Иллюстрации
 
-Иллюстрации созданы встроенным инструментом ImageGen. Основой для остальных послужила обложка. В презентации отдельные сюжеты видны через квадратное окно.
+Иллюстрации созданы встроенным инструментом ImageGen. Основой для остальных послужила обложка. На странице игры отдельные сюжеты видны через квадратное окно.
 
 ## stockholm.png
 
@@ -47,3 +47,7 @@ Single square spot illustration for the heartwarming ending of a Swedish New Yea
 Референсы — stockholm.png и moose.png. Ночная заставка для обеих смен на почте.
 
 Create one NEW full bleed landscape 16:9 winter storybook illustration in exactly the vintage 1950s screen-printed Swedish Christmas postcard style of the first image, with the same adorable sheepish moose from the second. This will be projected as a little quiet scene while the guests are away in two rooms. Capture a cozy magical moment. Night exterior on a snowy quay of old Stockholm. On the RIGHT side a charming two-storey red timber Swedish post office with a snow laden roof, an elegant small gold postal horn symbol on a hanging enamel sign, a glowing lantern, candles and a wreath on the door. Through one glowing window two small tomte gnomes in red and blue pointed hats sort Christmas mail. Outside the front door our funny moose in a red scarf has managed to tie a red wooden sled loaded with wonderful little parcels to a lamppost using an absurdly tangled red and white rope. Moose is looking adorably guilty at the viewer. Some tiny footprints in snow. At the bottom across the dark water a small distant row of colourful Stockholm waterfront houses stretching away into the distance on the left with warm light reflected in the water. Absolutely crucial: leave the upper and middle LEFT 48 percent (x=0-48%, y=0-68%) quiet plain deep midnight petrol navy sky for future typography, just a few tiny star flecks. Keep all major subjects and storytelling to the RIGHT, extensively rendered. Rich ink-dark petrol sky, fluttering white snowflakes, deep vermilion and gold, screen print grain, paper texture, thick brush shapes, magical contrast between icy blue snow and firelight. Fill the image to its edges. No words, NO lettering or numerals, no clock face, no border, no watermark.
+
+## studio.png и call-preview.jpg
+
+Фон диспетчерской с зимним Стокгольмом за окном создан для двух видеозвонков. Портрет Лося, замок и ключ нарисованы отдельно в SVG. call-preview.jpg — кадр игры из браузера.
