@@ -78,5 +78,7 @@ assert len([s for s in screens if 'class="dark sky chapter"' in s])==5
 assert 'подар' not in json.dumps(voices[0]['lines'],ensure_ascii=False).lower().replace('настоящие подарки','')
 assert 'Дед Мороз' in voices[1]['lines'][-1][1]
 assert not any(k in (guests+''.join(h)).lower() for k in ['эликсир','элексир','боевойклич','секретныебонусы'])
-print('Проверено 28 экранов, восемь таймеров, две записи с субтитрами, 13 листов A4 и разделение материалов.')
-assert pages(root/'Печать.pdf')==t+h+k
+packet=pages(root/'Печать.pdf')
+assert packet[:13]==t+h+k
+assert packet[13:]==[t[0],*h[5:8],t[3]]
+print('Проверено 28 экранов, восемь таймеров, две записи с субтитрами, 18 листов A4 и разделение материалов.')

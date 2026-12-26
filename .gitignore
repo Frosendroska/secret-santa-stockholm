@@ -1,5 +1,6 @@
 .DS_Store
 tmp/
+/output/Допечатать.pdf
 node_modules/
 __pycache__/
 .env

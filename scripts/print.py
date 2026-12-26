@@ -353,13 +353,19 @@ text(W/2,776,'Вырежьте ключ по контуру и спрячьте 
 text(W/2,792,'или придумайте загадку. В игре нажмите S, добавьте подсказку и сохраните.',10.4,'G',INK,'center')
 c.showPage();c.save()
 
-# Единый комплект сохраняет все три раздела и их исходные размеры.
+# Первые 13 листов сохраняют порядок уже распечатанного комплекта.
 from pypdf import PdfWriter
 packet=PdfWriter()
 for pdf,title in [('02-teams/teams.pdf','Задания для команд'),('03-hosts/hosts.pdf','Только ведущим'),('03-hosts/lock-and-key.pdf','Вырезать до игры')]:
     packet.append(str(OUT/pdf),outline_item=title)
+def copy_pages(source, title, pages):
+    packet.append(str(OUT/source), pages=pages, outline_item=title, import_outline=False)
+
+copy_pages('02-teams/teams.pdf','Запасные поля для рисунков',[0])
+copy_pages('03-hosts/hosts.pdf','Реплики и подсказки для второго ведущего',[5,6,7])
+copy_pages('02-teams/teams.pdf','Запасные карточки и фишки почты',[3])
 packet.add_metadata({'/Title':'На связи Лось! Все материалы для печати', '/Author':'Тайный Санта в Стокгольме'})
-assert len(packet.pages)==13
+assert len(packet.pages)==18
 with (OUT/'Печать.pdf').open('wb') as stream:
     packet.write(stream)
 packet.close()
