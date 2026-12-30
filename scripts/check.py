@@ -34,6 +34,8 @@ for r,col,shape,c in json.loads(Path('boards.json').read_text())[0]:
     assert f'data-cell="{r},{col},{shape},{c}"' in screens[6]
 assert len(re.findall('data-cell=',screens[6]))==8
 assert 'target="_blank"' in screens[23] and 'id="clue"' in screens[25]
+note=re.search(r'<p id="clue">([^<]+)</p>',screens[25]).group(1).splitlines()
+assert len(note)==7 and all(note)
 assert 'id="openLock"' in screens[26] and 'подар' not in screens[0].lower() and 'наград' in screens[27].lower()
 assert '60секунд' in t[0] and '90секунд' not in t[0]
 assert 'gameWindow.src=\'/fotomesto\'' in html and 'fotomesto:continue' in html and 'id="showGame"' in html
@@ -77,6 +79,7 @@ assert [int(t) for t in re.findall(r'data-time="(\d+)"',html)]==[120,30,60,60,60
 assert len([s for s in screens if 'class="dark sky chapter"' in s])==5
 assert 'подар' not in json.dumps(voices[0]['lines'],ensure_ascii=False).lower().replace('настоящие подарки','')
 assert 'Дед Мороз' in voices[1]['lines'][-1][1]
+assert any('с нижнего края' in line for _,line in voices[1]['lines'])
 assert not any(k in (guests+''.join(h)).lower() for k in ['эликсир','элексир','боевойклич','секретныебонусы'])
 packet=pages(root/'Печать.pdf')
 assert packet[:13]==t+h+k

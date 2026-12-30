@@ -2,8 +2,10 @@
 const $=s=>document.querySelector(s), id=s=>document.getElementById(s);
 const slides=[...document.querySelectorAll('section')], reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const storageKey='stockholm.santa.v4';
-let config={riddle:'',photo:'',url:'http://127.0.0.1:8765'},photo='',screenNo=0,timer=0,stopped=0,voice,clip,raf;
+const mooseNote=id('clue').textContent;
+let config={riddle:mooseNote,photo:'',url:'http://127.0.0.1:8765'},photo='',screenNo=0,timer=0,stopped=0,voice,clip,raf;
 try{Object.assign(config, JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{}
+if(!config.photo&&!config.riddle)config.riddle=mooseNote;
 const icon=name=>'<svg><use href="#i-'+name+'"/></svg>';
 const set=(key,fn)=>id(key).onclick=fn;
 const pad=n=>String(n).padStart(2,'0');
@@ -14,8 +16,9 @@ function applySettings(){
   if(config.photo){
     const pic=new Image();pic.alt='Подсказка Лося';pic.src=config.photo;photoBox.append(pic);
   }
-  $('.hunt').classList.toggle('blank',!config.photo&&!config.riddle);
-  id('clue').style.fontSize=config.riddle.length>120?'1.9cqw':'';
+  const original=config.riddle===mooseNote&&!config.photo;
+  $('.hunt').classList.toggle('letter',original);
+  id('clue').style.fontSize=!original&&config.riddle.length>120?'1.9cqw':'';
   id('clue').textContent=config.riddle;
   const open=id('openGeo');open.hidden=!config.url;id('switchGeo').hidden=!!config.url;
   if(/^https?:\/\//i.test(config.url))open.href=config.url;else open.removeAttribute('href');
@@ -32,7 +35,7 @@ function prefs(){
 set('prefs',prefs);
 set('cancel',()=>id('settings').close());
 set('clearPhoto',()=>{photo='';id('photoFile').value='';preview()});
-set('example',()=>id('riddle').value='Весь день я жду, когда устанет голова.\nПодними меня и загляни туда, где я лежала.');
+set('restoreNote',()=>{photo='';id('photoFile').value='';id('riddle').value=mooseNote;preview()});
 id('photoFile').onchange=async e=>{
   const file=e.target.files[0];if(!file)return;
   const url=URL.createObjectURL(file),img=new Image();id('save').disabled=id('see').disabled=true;
@@ -51,8 +54,8 @@ id('settings').onclose=()=>{id('settings').selection=null};
 id('form').onsubmit=e=>{
   e.preventDefault();const url=id('mapUrl').value.trim(),riddle=id('riddle').value.trim().replace(/\s*\n\s*/g,'\n');
   if(url&&!/^https?:\/\//i.test(url)){id('feedback').textContent='Адрес должен начинаться с http:// или https://';return}
-  if(riddle.split('\n').length>5){id('feedback').textContent='Оставьте до пяти строк, чтобы текст поместился на экране.';return}
-  config={url,photo,riddle};applySettings();
+  if(riddle.split('\n').length>7){id('feedback').textContent='На экране поместится до семи строк.';return}
+  config={url,photo,riddle:riddle||(photo?'':mooseNote)};applySettings();
   try{localStorage.setItem(storageKey,JSON.stringify(config));id('settings').close();if(e.submitter===id('see'))go(slides.indexOf($('.hunt')))}
   catch{id('feedback').textContent='Настройки применены только в этой вкладке. Не перезагружайте страницу. Нажмите Esc для возврата.'}
 };
@@ -332,7 +335,7 @@ document.addEventListener('keydown',e=>{
   if(e.target===id('seek')&&e.key.startsWith('Arrow'))return;
   if((e.code==='KeyH'||e.code==='Home')&&!voice){e.preventDefault();go(0)}
   if(e.code==='KeyF')fullscreen();
-  if(e.code==='KeyS'&&!voice)prefs();
+  if(e.code==='KeyS'&&!voice){e.preventDefault();prefs()}
   if(e.key==='Escape'&&voice)closeCall();
   if(e.key==='ArrowRight'||e.key==='PageDown'){
     e.preventDefault();

@@ -151,8 +151,14 @@
  <button class="accept"><svg><use href="#i-video"/></svg>Ответить</button></div>
 </section>
 <section class="dark sky hunt">
- <div class="label">Одна команда</div><h2>Подсказка Лося</h2>
- <p id="clue"></p><div id="hintpic"></div>
+ <div class="label">Одна команда</div><h2>Записка Лося</h2>
+ <p id="clue">Раньше я думал, что снег умеет ходить.
+Оказалось, его сюда приносят на подошвах.
+Тут часто говорят «Я только на одно письмо отвечу».
+И через час мы уже знаем, зачем выдры держатся за лапки во сне.
+Наряд у меня такой, что в сугробе до весны искать придётся.
+Обычно мне доверяют всё показывать.
+Мне впервые поручили кое-что скрыть.</p><div id="hintpic"></div>
 
 </section>
 <section class="dark sky unlock">
@@ -187,9 +193,9 @@
 <dialog id="settings">
  <form id="form"><h3>Перед показом</h3>
  <label for="riddle">Загадка Лося на экране 26</label>
- <textarea id="riddle" rows="3" maxlength="160" placeholder="Напишите подсказку или выберите фотографию"></textarea>
+ <textarea id="riddle" rows="7" maxlength="450" placeholder="Напишите подсказку или выберите фотографию"></textarea>
  <div class="tools"><label class="picker">Выбрать фото<input id="photoFile" type="file" accept="image/*" hidden></label><button type="button" id="clearPhoto">Убрать фото</button>
- <button type="button" id="example">Пример загадки</button></div>
+ <button type="button" id="restoreNote">Вернуть записку Лося</button></div>
  <img id="thumb" alt="Фото для показа" hidden>
  <div id="externalGame">
  <label for="mapUrl">Адрес ведущего в «ФотоМесте»</label>
@@ -197,7 +203,7 @@
  <small>Без ссылки откройте карту в отдельной вкладке сами.</small>
  </div>
  <button type="button" id="showGame" hidden>Перейти к фотоигре · экран 24</button>
- <small>Без фото и загадки экран останется свободным, а Дед Мороз зачитает подсказку. Фотография и текст остаются в этом браузере.</small>
+ <small>Дед Мороз читает записку вслух после звонка. Свои изменения текста и фото вы увидите только в этом браузере.</small>
  <p id="feedback" role="status"></p><div class="tools"><button id="save">Сохранить</button><button id="see">Показать подсказку</button><button type="button" id="cancel">Отмена</button></div>
  <small>← → листают показ. Пробел управляет звонком или таймером. F включает полный экран. S открывает настройки. Home или H возвращает к началу.</small>
  </form></dialog>

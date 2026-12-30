@@ -154,7 +154,8 @@ small{font-size:14px;line-height:1.4}
 .rails b:first-child{color:#ffa189}
 .rails b+b{color:#a7daff}
 section [data-team]{overflow-wrap:anywhere}
-.hunt.blank>*{display:none}
+.hunt.letter h2{font-size:4.7cqw}
+.hunt.letter #clue{font:400 2.45cqw/1.63 Georgia,'Times New Roman',serif;white-space:pre;max-width:none;overflow-wrap:normal}
 .geo h2{font-size:4.7cqw}
 .geo p{max-width:76cqw}
 .geo .rails{margin-bottom:0}
