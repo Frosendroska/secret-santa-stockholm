@@ -5,7 +5,13 @@ const storageKey='stockholm.santa.v4';
 const mooseNote=id('clue').textContent;
 let config={riddle:mooseNote,photo:'',url:'http://127.0.0.1:8765'},photo='',screenNo=0,timer=0,stopped=0,voice,clip,raf;
 try{Object.assign(config, JSON.parse(localStorage.getItem(storageKey)||'{}'))}catch{}
-if(!config.photo&&!config.riddle)config.riddle=mooseNote;
+// Старая форма сохраняла встроенную записку даже при смене одного адреса карты.
+const previousNote=mooseNote.split('\n');
+previousNote.splice(2,2,
+  'Тут часто говорят «Я только на одно письмо отвечу».',
+  'И через час мы уже знаем, зачем выдры держатся за лапки во сне.'
+);
+if(!config.photo&&(!config.riddle||config.riddle===previousNote.join('\n')))config.riddle=mooseNote;
 const icon=name=>'<svg><use href="#i-'+name+'"/></svg>';
 const set=(key,fn)=>id(key).onclick=fn;
 const pad=n=>String(n).padStart(2,'0');
@@ -56,7 +62,8 @@ id('form').onsubmit=e=>{
   if(url&&!/^https?:\/\//i.test(url)){id('feedback').textContent='Адрес должен начинаться с http:// или https://';return}
   if(riddle.split('\n').length>7){id('feedback').textContent='На экране поместится до семи строк.';return}
   config={url,photo,riddle:riddle||(photo?'':mooseNote)};applySettings();
-  try{localStorage.setItem(storageKey,JSON.stringify(config));id('settings').close();if(e.submitter===id('see'))go(slides.indexOf($('.hunt')))}
+  const saved=config.riddle===mooseNote&&!photo?{url}:config;
+  try{localStorage.setItem(storageKey,JSON.stringify(saved));id('settings').close();if(e.submitter===id('see'))go(slides.indexOf($('.hunt')))}
   catch{id('feedback').textContent='Настройки применены только в этой вкладке. Не перезагружайте страницу. Нажмите Esc для возврата.'}
 };
 async function fullscreen(){
